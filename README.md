@@ -133,6 +133,35 @@ Compile and simulate firmware in Wokwi.
 Measure memory, document debugging and prepare the oral explanation.
 Build and test commands, versions and results are recorded in logs/build.log and logs/test.log.
 
+Reproduction commands (Windows PowerShell):
+
+Clone the repository:
+```
+powershell
+git clone https://github.com/aracelj/ArduinoAlarm.git
+cd ArduinoAlarm
+```
+Build and execute host tests:
+```
+powershell
+cmake -S . -B build
+cmake --build build --config Debug
+.\build\Debug\host_tests.exe
+```
+Build AVR firmware:
+```
+powershell
+avr-g++ --version
+avr-gcc --version
+avr-objcopy --version
+make clean
+make
+avr-size build/firmware.elf
+```
+Run Wokwi using Visual Studio Code and select Wokwi: Start Simulator.
+
+Build and test commands, versions and results are recorded in logs/build.log and logs/test.log.
+
 7. Sources and Tools
 ZakKemble AVR-GCC 16.1.0 toolchain and included AVR-libc/binutils.
 Microchip ATmega328P datasheet and AVR documentation.
