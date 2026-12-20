@@ -1,0 +1,31 @@
+
+ARDUINO ALARM - TOOLCHAIN VERIFICATION
+Date: 20 December 2026
+Environment: Windows PowerShell
+
+Verified components:
+
+AVR-GCC:       16.1.0
+AVR-G++:       16.1.0
+GNU Binutils:  2.46.1
+GNU Make:      4.2.1
+Target MCU:    ATmega328P
+Architecture:  AVR5
+AVR headers:   Working
+AVR-libc:      Archive files found; linker resolution pending.
+
+Verification commands:
+
+avr-gcc --version
+avr-g++ --version
+avr-objcopy --version
+avr-size --version
+make --version
+avr-gcc -mmcu=atmega328p -dumpmachine
+avr-gcc -mmcu=atmega328p -print-search-dirs
+
+Header test:
+" #include <stdint.h> " | avr-gcc -mmcu=atmega328p -E -x c -
+
+Result:
+AVR fixed-width integer definitions successfully included.
