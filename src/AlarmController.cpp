@@ -1,6 +1,6 @@
 #include "AlarmController.hpp"
 
-AlarmController::AlarmController() : status(0) {}
+AlarmController::AlarmController() : status(ACTIVE_MASK) {}
 
 void AlarmController::activate() {
     status |= ACTIVE_MASK;

@@ -1,0 +1,27 @@
+# CMake generation dependency list for this directory.
+D:/CMAKE/share/cmake-4.5/Modules/CMakeCXXInformation.cmake
+D:/CMAKE/share/cmake-4.5/Modules/CMakeCommonLanguageInclude.cmake
+D:/CMAKE/share/cmake-4.5/Modules/CMakeGenericSystem.cmake
+D:/CMAKE/share/cmake-4.5/Modules/CMakeInitializeConfigs.cmake
+D:/CMAKE/share/cmake-4.5/Modules/CMakeLanguageInformation.cmake
+D:/CMAKE/share/cmake-4.5/Modules/CMakeRCInformation.cmake
+D:/CMAKE/share/cmake-4.5/Modules/CMakeSystemSpecificInformation.cmake
+D:/CMAKE/share/cmake-4.5/Modules/CMakeSystemSpecificInitialize.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Compiler/CMakeCommonCompilerMacros.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Compiler/MSVC-CXX.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Compiler/MSVC.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Internal/CMakeCXXLinkerInformation.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Internal/CMakeCommonLinkerInformation.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Linker/MSVC-CXX.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Linker/MSVC.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Platform/Linker/Windows-MSVC-CXX.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Platform/Linker/Windows-MSVC.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Platform/Windows-Initialize.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Platform/Windows-MSVC-CXX.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Platform/Windows-MSVC.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Platform/Windows.cmake
+D:/CMAKE/share/cmake-4.5/Modules/Platform/WindowsPaths.cmake
+D:/prog/ArduinoAlarm/CMakeLists.txt
+D:/prog/ArduinoAlarm/build/CMakeFiles/4.5.1/CMakeCXXCompiler.cmake
+D:/prog/ArduinoAlarm/build/CMakeFiles/4.5.1/CMakeRCCompiler.cmake
+D:/prog/ArduinoAlarm/build/CMakeFiles/4.5.1/CMakeSystem.cmake
