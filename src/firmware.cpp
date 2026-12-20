@@ -1,6 +1,7 @@
 #include <avr/io.h>
 #include "UnoBoard.hpp"
 #include "AlarmController.hpp"
+#include "Reading.hpp"
 
 int main() {
 
@@ -11,10 +12,11 @@ int main() {
     uart_init();
 
     // Create controller.
+    // Initial state: active, alarm OFF.
     AlarmController controller;
 
-    // Start with alarm inactive.
-    controller.deactivate();
+    // Initial LED state: OFF.
+    led_set(false);
 
     while (true) {
 
@@ -33,18 +35,28 @@ int main() {
         // Read sensor.
         Reading reading = adc_value();
         
+        // Update alarm controller.
+        AlarmController::Result result =
+            controller.update(reading.getValue());
+
+        // Update LED according to alarm state.
+        led_set(controller.isAlarmOn());        
+
+        // Print raw ADC value.
         uart_text("ADC: ");
         uart_number(reading.getValue());
+
+        // Print alarm status.
+        uart_text(" | Alarm: ");
+
+        if (result == AlarmController::Result::OK) {
+            uart_text(controller.isAlarmOn() ? "ON" : "OFF");
+        } else {
+            uart_text("INVALID");
+        }
+
+        // New serial output line.
         uart_text("\r\n");
-
-        // Update alarm controller.
-        // Exact method signature will be confirmed
-        // after inspecting AlarmController.hpp.
-
-        // Update LED.
-        // Exact status method will be confirmed.
-
-        // Print raw value and status using USART.
     }
 
     return 0;
