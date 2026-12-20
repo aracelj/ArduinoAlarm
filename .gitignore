@@ -1,0 +1,17 @@
+CMake build directory
+build/ cmake-build-*/
+
+Visual Studio temporary files
+.vs/ *.suo *.user *.userosscache *.sln.docstates
+
+Compiled executables and object files
+*.exe *.obj *.o *.pdb *.ilk
+
+AVR generated firmware files
+*.elf *.hex *.eep *.map
+
+Debug and temporary files
+*.tmp *.log.tmp *.bak
+
+Operating system files
+.DS_Store Thumbs.db
