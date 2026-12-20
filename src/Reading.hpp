@@ -1,15 +1,19 @@
-#include "Reading.hpp"
+#ifndef COURSE_READING_HPP
+#define COURSE_READING_HPP
 
-Reading::Reading(uint16_t v) : value(v) {}
+#include <stdint.h>
 
-uint16_t Reading::getValue() const {
-    return value;
-}
+class Reading {
+private:
+    uint16_t value;
 
-bool Reading::operator==(const Reading& other) const {
-    return value == other.value;
-}
+public:
+    explicit Reading(uint16_t v);
 
-bool Reading::operator!=(const Reading& other) const {
-    return !(*this == other);
-}
+    uint16_t getValue() const;
+
+    bool operator==(const Reading& other) const;
+    bool operator!=(const Reading& other) const;
+};
+
+#endif

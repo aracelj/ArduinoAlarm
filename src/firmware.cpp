@@ -32,6 +32,10 @@ int main() {
 
         // Read sensor.
         Reading reading = adc_value();
+        
+        uart_text("ADC: ");
+        uart_number(reading.getValue());
+        uart_text("\r\n");
 
         // Update alarm controller.
         // Exact method signature will be confirmed

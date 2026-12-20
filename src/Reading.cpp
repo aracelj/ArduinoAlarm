@@ -1,20 +1,15 @@
-#ifndef COURSE_READING_HPP
-#define COURSE_READING_HPP
+#include "Reading.hpp"
 
-#include <stdint.h>
+Reading::Reading(uint16_t v) : value(v) {}
 
-struct Reading {
-    uint16_t raw;
+uint16_t Reading::getValue() const {
+    return value;
+}
 
-    // Equality operator
-    bool operator==(const Reading& other) const {
-        return raw == other.raw;
-    }
+bool Reading::operator==(const Reading& other) const {
+    return value == other.value;
+}
 
-    // Inequality operator
-    bool operator!=(const Reading& other) const {
-        return raw != other.raw;
-    }
-};
-
-#endif
+bool Reading::operator!=(const Reading& other) const {
+    return value != other.value;
+}

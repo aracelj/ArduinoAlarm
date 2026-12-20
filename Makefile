@@ -29,7 +29,7 @@ all: build/$(TARGET).hex size
 
 # Create and compile AVR object files
 build/%.o: src/%.cpp src/AlarmController.hpp src/Reading.hpp src/UnoBoard.hpp
-	mkdir -p build
+	@if not exist build mkdir build
 	$(AVR_CXX) $(CXXFLAGS) -c $< -o $@
 
 # Link firmware
@@ -42,18 +42,14 @@ build/$(TARGET).hex: build/$(TARGET).elf
 
 # Display memory usage
 size: build/$(TARGET).elf
-	$(AVR_SIZE) -C --mcu=$(MCU) $<
+	$(AVR_SIZE) $<
 
 # Run desktop host tests
 host-test:
-	mkdir -p build
-	$(HOST_CXX) $(HOST_CXXFLAGS) \
-	    tests/host_tests.cpp \
-	    src/AlarmController.cpp \
-	    src/Reading.cpp \
-	    -o build/host_tests
-	./build/host_tests
+	@if not exist build mkdir build
+	$(HOST_CXX) $(HOST_CXXFLAGS) tests/host_tests.cpp src/AlarmController.cpp src/Reading.cpp -o build/host_tests.exe
+	build/host_tests.exe
 
 # Remove generated files
 clean:
-	rm -rf build
+	if exist build rmdir /s /q build
