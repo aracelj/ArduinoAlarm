@@ -1,4 +1,4 @@
-#include "AlarmController.h"
+#include "AlarmController.hpp"
 
 AlarmController::AlarmController() : status(0) {}
 

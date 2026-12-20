@@ -1,4 +1,4 @@
-#include "Reading.h"
+#include "Reading.hpp"
 
 Reading::Reading(uint16_t v) : value(v) {}
 
