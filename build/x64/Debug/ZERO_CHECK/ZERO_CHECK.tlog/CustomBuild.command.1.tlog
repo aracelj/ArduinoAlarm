@@ -1,0 +1,10 @@
+^D:\PROG\ARDUINOALARM\BUILD\CMAKEFILES\54E4DDB67158DD359AA3C0B8339D1284\GENERATE.STAMP.RULE
+setlocal
+D:\CMAKE\bin\cmake.exe -SD:/prog/ArduinoAlarm -BD:/prog/ArduinoAlarm/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/prog/ArduinoAlarm/build/ArduinoAlarm.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

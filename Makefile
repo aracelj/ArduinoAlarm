@@ -58,7 +58,7 @@ build/$(TARGET).hex: build/$(TARGET).elf
 
 # Display memory usage
 size: build/$(TARGET).elf
-	$(AVR_SIZE) -C --mcu=$(MCU) $<
+	$(AVR_SIZE) $<
 
 # Run desktop host tests
 host-test:

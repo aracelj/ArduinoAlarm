@@ -1,0 +1,3 @@
+D:/prog/ArduinoAlarm/build/CMakeFiles/host_tests.dir
+D:/prog/ArduinoAlarm/build/CMakeFiles/ALL_BUILD.dir
+D:/prog/ArduinoAlarm/build/CMakeFiles/ZERO_CHECK.dir
