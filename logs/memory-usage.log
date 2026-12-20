@@ -1,0 +1,17 @@
+Arduino Alarm - AVR Memory Report
+
+Target: ATmega328P
+Flash capacity: 32768 bytes
+SRAM capacity: 2048 bytes
+
+Actual avr-size output:
+
+text    data    bss    dec    hex
+738     36      0      774    306
+
+Flash usage: 774 bytes
+Static SRAM usage: 36 bytes
+Remaining SRAM before stack/runtime: 2012 bytes
+
+Command:
+avr-size build/firmware.elf
