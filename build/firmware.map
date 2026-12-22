@@ -34,9 +34,9 @@ Linker script and memory map
 
 Address of section .data set to 0x800100
 LOAD D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5/crtatmega328p.o
+LOAD build/firmware.o
 LOAD build/AlarmController.o
 LOAD build/Reading.o
-LOAD build/firmware.o
 LOAD D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a
 LOAD D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a
 START GROUP
@@ -230,6 +230,7 @@ END GROUP
                 0x00000092                __vector_16
                 0x00000092                __vector_18
                 0x00000092                __vector_20
+ .text          0x00000096        0x0 build/firmware.o
  .text          0x00000096       0x60 build/AlarmController.o
                 0x00000096                AlarmController::AlarmController()
                 0x00000096                AlarmController::AlarmController()
@@ -245,7 +246,6 @@ END GROUP
                 0x000000fe                Reading::getValue() const
                 0x00000106                Reading::operator==(Reading const&) const
                 0x0000011e                Reading::operator!=(Reading const&) const
- .text          0x00000136        0x0 build/firmware.o
  .text          0x00000136        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text          0x00000136        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text          0x00000136        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libatmega328p.a(init_sp.o)
@@ -336,9 +336,9 @@ END GROUP
                 0x00800100                        PROVIDE (__data_start = .)
  *(.data)
  .data          0x00800100        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5/crtatmega328p.o
+ .data          0x00800100        0x0 build/firmware.o
  .data          0x00800100        0x0 build/AlarmController.o
  .data          0x00800100        0x0 build/Reading.o
- .data          0x00800100        0x0 build/firmware.o
  .data          0x00800100        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .data          0x00800100        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .data          0x00800100        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libatmega328p.a(init_sp.o)
@@ -360,9 +360,9 @@ END GROUP
                 [!provide]                        PROVIDE (__bss_start = .)
  *(.bss)
  .bss           0x00800130        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5/crtatmega328p.o
+ .bss           0x00800130        0x0 build/firmware.o
  .bss           0x00800130        0x0 build/AlarmController.o
  .bss           0x00800130        0x0 build/Reading.o
- .bss           0x00800130        0x0 build/firmware.o
  .bss           0x00800130        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .bss           0x00800130        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .bss           0x00800130        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libatmega328p.a(init_sp.o)
@@ -419,11 +419,11 @@ END GROUP
 
 .comment        0x00000000       0x12
  *(.comment)
- .comment       0x00000000       0x12 build/AlarmController.o
+ .comment       0x00000000       0x12 build/firmware.o
+                                 0x13 (size before relaxing)
+ .comment       0x00000012        0x0 build/AlarmController.o
                                  0x13 (size before relaxing)
  .comment       0x00000012        0x0 build/Reading.o
-                                 0x13 (size before relaxing)
- .comment       0x00000012        0x0 build/firmware.o
                                  0x13 (size before relaxing)
 
 .note.gnu.avr.deviceinfo

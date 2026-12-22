@@ -1,0 +1,3 @@
+D:/prog/ArduinoAlarm/build-host/CMakeFiles/host_tests.dir
+D:/prog/ArduinoAlarm/build-host/CMakeFiles/edit_cache.dir
+D:/prog/ArduinoAlarm/build-host/CMakeFiles/rebuild_cache.dir

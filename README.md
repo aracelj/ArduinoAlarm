@@ -1,4 +1,4 @@
-# ArduinoAlarm
+# Project: ArduinoAlarm
 ```text
 This project implements an AVR-based embedded system using C++.
 
@@ -12,14 +12,30 @@ USART serial output.
 Object-oriented design and operator overloading.
 The firmware is built using the AVR toolchain and tested in Wokwi.
 ```
-
+```
+Github repository: https://github.com/aracelj/ArduinoAlarm.git
+```
+Run using terminal with command for host_test.exe  
+```
+cmake --build build-host --target host_tests
+ .\build-host\host_tests.exe   
+```
+Wokwi
+```
+wokwi.toml
+```
 ## Project File Structure
 ```text
 ArduinoAlarm/
 │
-├── CMakeLists.txt
-├── Makefile
-├── README.md
+├── build/                   ← AVR firmware (Makefile)
+│   ├── firmware.elf
+│   ├── firmware.hex
+│   ├── firmware.0
+│   └── firmware.map
+│
+├── build-host/              ← Host tests (CMake)
+│   └── host_tests.exe
 │
 ├── src/
 │   ├── firmware.cpp
@@ -32,20 +48,15 @@ ArduinoAlarm/
 ├── tests/
 │   └── host_tests.cpp
 │
-├── wokwi/
-│   ├── diagram.json
-│   └── wokwi.toml
+├── screenshots/
+│   └── image_sampleled.png
+│   └── image_wokwi.png
 │
-├── build/
-│   ├── firmware.elf
-│   ├── firmware.hex
-│   ├── firmware.map
-│   └── firmware.o
-│
-└── logs/
-    └── build.log
-    └── memory-usage.log
-    └── toolchain-version.log
+├── Makefile
+├── CMakeLists.txt
+├── diagram.json
+├── wokwi.toml
+└── README.md
 
 ```
 ## Assessment Criteria (K1–K9):
@@ -101,7 +112,7 @@ The project was tested using a host-side test program to verify the AlarmControl
 ```text
 
 Using Wokwi Simulator
-diagram.json
+wokwi.toml
 ```
 ### Debugging Experience
 ```text
@@ -127,18 +138,21 @@ The project was developed in several stages, starting with setting up the AVR to
 
 ## Build Commands
 Build firmware.cpp 
+Compile firmware.cpp for the ATmega328P:
 ```powershell
-cmake --build build --config Debug  
+avr-g++ -mmcu=atmega328p -DF_CPU=16000000UL -Os -c src/firmware.cpp -o firmware.o
 ```
 
-Run
+Run Host_tests.cpp
 ```
+cmake --build build-host --target host_tests
 .\build\host_tests.exe
 ```
 
 Generate HEX file
 ```powershell
-avr-objcopy -O ihex -R .eeprom build/firmware.elf build/firmware.hex
+make all
+ avr-objcopy -O ihex -R .eeprom build/firmware.elf build/firmware.hex
 ```
 
 Check memory usage
@@ -150,11 +164,14 @@ Save the report:
 ```powershell
 avr-size build/firmware.elf | Out-File logs/memory-usage.log
 ```
-Run Wokwi assuming extension is already installed
+
+Run Wokwi simulator
+Assuming the Wokwi VS Code extension is installed:
 ```text
+Open the project in VS Code.
 Press Ctrl + Shift + P.
-Search for Wokwi Simulator.
-Start Simulator
+Search for Wokwi: Start Simulator.
+Press Enter to start the simulation.
 ```
 
 ## Invariants
