@@ -1,29 +1,44 @@
 # Project: ArduinoAlarm
+Project Description
 ```text
-This project implements an AVR-based embedded system using C++.
+This project implements an AVR-based embedded alarm system using C++ for the Arduino Uno R3 (ATmega328P, 16 MHz).
 
 The firmware includes:
 
-ADC sampling using a potentiometer.
-Hysteresis-based threshold detection.
-LED control based on sensor readings.
-Active and alarm status flags using bitmasks.
-USART serial output.
-Object-oriented design and operator overloading.
-The firmware is built using the AVR toolchain and tested in Wokwi.
+  ADC sampling using a potentiometer.
+  Hysteresis-based threshold detection.
+  LED control based on sensor readings.
+  Active and alarm status flags using bitmasks.
+  USART serial output.
+  Object-oriented design and operator overloading.
+  The firmware is built using the AVR toolchain and tested in Wokwi.
+The firmware is built using the AVR-GCC toolchain and tested using host-based tests and the Wokwi simulator.
 ```
+
 ```
 Github repository: https://github.com/aracelj/ArduinoAlarm.git
 ```
-Run using terminal with command for host_test.exe  
-```
+## Running Host Tests
+Run using terminal for host_test.exe  
+```powershell
 cmake --build build-host --target host_tests
  .\build-host\host_tests.exe   
 ```
-Wokwi
+
+Wokwi Simulator
 ```
-wokwi.toml
+Install the Wokwi Simulator extension in VS Code.
+Open the ArduinoAlarm project folder.
+Press Ctrl + Shift + P.
+Select Wokwi: Start Simulator.
+
+Wokwi uses the following project files:
+  wokwi.toml – simulator configuration
+  build/firmware.hex – compiled AVR firmware
+  build/firmware.elf – firmware debug information
+  diagram.json – circuit configuration
 ```
+
 ## Project File Structure
 ```text
 ArduinoAlarm/
@@ -31,7 +46,9 @@ ArduinoAlarm/
 ├── build/                   ← AVR firmware (Makefile)
 │   ├── firmware.elf
 │   ├── firmware.hex
-│   ├── firmware.0
+│   ├── firmware.o
+│   ├── AlarmController.o
+│   ├── Reading.o
 │   └── firmware.map
 │
 ├── build-host/              ← Host tests (CMake)
@@ -49,8 +66,13 @@ ArduinoAlarm/
 │   └── host_tests.cpp
 │
 ├── screenshots/
-│   └── image_sampleled.png
+│   ├── image_sampleled.png
 │   └── image_wokwi.png
+│
+├── logs/
+│   ├── avr-version.log
+│   ├── build.log
+│   └── memory-usage.log
 │
 ├── Makefile
 ├── CMakeLists.txt
@@ -62,85 +84,175 @@ ArduinoAlarm/
 ## Assessment Criteria (K1–K9):
 
 ### K1 AVR Toolchain:	
-Compilation: Converts C/C++ source code into object files containing machine code.
+The project uses AVR-GCC 16.1.0 for the ATmega328P.
 
-Linking: Combines object files and required libraries into the final ELF executable.
-
-Loading: The HEX file contains the firmware image that is loaded into the Wokwi microcontroller simulator.
+The build process consists of compilation, linking and conversion to Intel HEX format. The resulting firmware is loaded into the Wokwi simulator.
 ```text
- avr-gcc --version                   
-   output: avr-gcc.exe (GCC) 16.1.0
- /build/firmware.elf, /build/firmware.hex  
- /logs/memory-usage.log
- /screenshots/image_wokwi.png (wokwi simulator screenshot)
+Evidence:
+  build/firmware.elf
+  build/firmware.hex
+  build/firmware.map
+  logs/avr-version.log
+  logs/build.log
+  screenshots/image_wokwi.png
 ```
 
 ### K2 Sampling and Control:	
-The firmware periodically samples the potentiometer using the ADC. A hysteresis mechanism uses separate ON and OFF thresholds to prevent rapid switching when the input fluctuates near the threshold. The LED reflects the current alarm/control state, and brief serial messages provide information about the sampled value and system status.
+The firmware samples the potentiometer through ADC0 approximately every 100 ms using Timer1.
 ```
-/screenshots/image_sampleled.png
+ADC value	  Alarm state
+0–750	      OFF
+751–799	      Maintain previous state
+800–1023	  ON
+The LED on D13 reflects the alarm state.
+
+USART provides brief serial output containing the raw ADC reading and system status during each sampling event.
+
+Evidence: screenshots/image_sampleled.png
 ```
 
 ### K3 Bitmasks:	
+```
+The AlarmController uses named bitmasks:
 
-The AlarmController uses named bitmasks, ACTIVE_MASK and ALARM_MASK, to manage the active and alarm states. The activate() function uses bitwise OR (|=) to set the ACTIVE bit, while deactivate() uses bitwise AND with NOT (&= ~) to clear both ACTIVE and ALARM bits. In the update() function, the ALARM bit is set or cleared depending on the hysteresis thresholds. The isActive() and isAlarmOn() functions use bitwise AND (&) to check whether the corresponding bits are set. These operations modify only the selected bits, leaving other bits unchanged. Reserved bits remain zero because the status variable is initialized with only the ACTIVE bit set and the other operations do not modify reserved bits. Separate bitmask tests verify that setting or clearing one flag does not affect the other and that reserved bits remain zero.
-```text
-Bitmask definitions: src/AlarmController.hpp
-Bitmask implementation: src/AlarmController.cpp
-Bitmask test: tests/host_tests.cpp
+ACTIVE_MASK – bit 0.
+ALARM_MASK – bit 1.
+The activate() function sets the active bit using bitwise OR.
+
+The deactivate() function clears both active and alarm bits using bitwise AND with NOT.
+
+The update() function sets or clears the alarm bit without affecting the active bit.
+
+The isActive() and isAlarmOn() functions use bitwise AND to check individual flags.
+
+Reserved bits remain zero. Host tests verify that bitwise operations preserve the required state and that reserved bits are not modified.
+
+Evidence:
+  src/AlarmController.hpp
+  src/AlarmController.cpp
+  tests/host_tests.cpp
 ```
 
 ### K4 Class Design:	
-The project uses a C++ class called AlarmController to manage the active state, alarm state and hysteresis behavior of the system. The class stores its status internally and provides public functions such as activate(), deactivate(), update(), isActive() and isAlarmOn() to control and access its state. Its invariant is that the ACTIVE and ALARM flags are managed consistently, with the ALARM disabled when the controller is deactivated. The class receives ADC readings as input and returns the controller result and status through its public interface, without directly controlling the hardware peripherals. Compared with a standalone hysteresis function, the class stores the previous alarm state internally, so it does not need to receive and return that state on every call. This keeps the thresholds, state and control logic together, making the implementation easier to maintain, test and reuse.
-```text
-/src/AlarmController.hpp :Class declaration, private variables and public functions
-
-/src/AlarmController.cpp: Constructor and update() function
-
-/src/AlarmController.cpp: activate(), deactivate(), isActive() and isAlarmOn()
 ```
+The project uses a C++ class called AlarmController to manage the active state, alarm state and hysteresis behavior.
 
-### K5 Operator Overloading:	
-The project implements operator overloading in the custom Reading class. The equality operator (operator==) compares two Reading objects using their raw ADC values, while the inequality operator (operator!=) checks whether their values are different. This makes it possible to compare sensor readings directly using == and != instead of manually comparing their internal values. The operators are tested using readings with equal and different raw values to verify that both comparisons produce the expected results.
-```text
+The class stores its status internally and provides:
+
+activate()
+deactivate()
+update()
+isActive()
+isAlarmOn()
+Its invariant is that the alarm cannot be active when the controller is deactivated. The status flags are managed consistently, and reserved bits remain zero.
+
+The class receives ADC readings through its public interface and manages the control logic without directly accessing hardware registers.
+
+Compared with a standalone hysteresis function, the class stores the previous alarm state internally, so it does not need to receive and return that state on every call. This keeps the thresholds, state and control logic together, making the implementation easier to maintain, test and reuse.
+
+Evidence:
+
+src/AlarmController.hpp
+src/AlarmController.cpp
+```
+### K5 – Operator Overloading
+```
+The custom Reading class implements operator overloading.
+
+operator== compares two readings using their raw ADC values.
+operator!= checks whether two readings have different raw values.
+This allows Reading objects to be compared directly using == and !=.
+
+Host tests verify equality and inequality using identical and distinct readings.
+
+Evidence:
+  src/Reading.hpp
+  src/Reading.cpp
+  tests/host_tests.cpp
+```
+### K7 – Testing and Debugging	
+
+#### Host-based testing
+```
+The host test program verifies:
+
+Initial state: active and alarm off.
+Hysteresis boundaries: 749, 750, 799 and 800.
+Alarm retention: 799, 751 and 750.
+Valid ADC extremes: 0 and 1023.
+Invalid ADC value: 1024 returns an error without changing internal state.
+Deactivation clears both active and alarm flags.
+High readings cannot trigger the alarm while inactive.
+Reactivation allows the alarm to trigger again.
+Reading equality and inequality operators.
+```
+#### Wokwi testing
+```
+The potentiometer is adjusted in the simulator to observe the LED response and USART output.
+
+Exact hysteresis boundaries are verified through host-based tests rather than mouse positioning in the simulator.
+
+Evidence: screenshots/image_wokwi.png and tests/host_tests.cpp.
+```
 /src/Reading.hpp – operator implementation
 ```
-
-### K7 Testing and Debugging:	
-### Testing: 
-The project was tested using a host-side test program to verify the AlarmController functionality and hysteresis behavior. The tests cover the initial controller state, activation and deactivation, threshold boundaries, retention of the previous alarm state, invalid sensor readings, valid ADC extremes and disabled controller behavior. The potentiometer and LED interaction was also tested in Wokwi to verify that the LED responds correctly to the alarm state. During development, debugging was performed by examining the program behavior, checking test results and correcting any issues found. The final tests were used to verify that the controller behaved as expected.
-```text
-
-Using Wokwi Simulator
-wokwi.toml
+#### Debugging experience
 ```
-### Debugging Experience
-```text
 Bug: Incorrect compiler configuration.
+
 Symptom: CMake was using MSVC instead of AVR-G++.
+
 Cause: The project was configured with a Visual Studio generator.
+
 Tools: PowerShell, CMake and AVR-G++.
+
 Fix: Configured a separate AVR build using MinGW Make and AVR-G++.
 Verification: Generated firmware.elf and inspected its memory sections using avr-size.
 ```
 
 ### K8 Resource Analysis:	
-The firmware was built for the AVR microcontroller [insert chip model]. The memory usage was analysed using the avr-size command on the generated ELF file. The report identifies the amount of Flash memory used by the program and SRAM used by static variables, including the .data and .bss sections. Some SRAM is reserved for the stack and runtime/library requirements, so not all available memory should be treated as free. The firmware does not require a heap because it uses fixed-size objects and statically allocated memory rather than dynamic memory allocation. CMake is used to configure and generate the build system, Make executes the build instructions, and AVR-GCC compiles and links the source code. One limitation of Wokwi simulation is that it cannot fully verify the electrical behavior of the physical circuit, including real-world electrical noise and component tolerances.
-```text
-\build\firmware.elf
+The project targets the ATmega328P microcontroller.
+
+Memory usage is measured using:
+```
+avr-size build/firmware.elf
+```
    text    data     bss     dec     hex filename
     768      48       0     816     330 build\firmware.elf
 ```
+Memory usage:
+```
+Resource	Available	  Used	      Remaining
+Flash	    32,768 B	  816 B	      31,952 B
+SRAM	    2,048 B	      48 B	      2,000 B
+```
+Build system comparison:
+```
+CMake configures the host test build.
+Make executes the AVR build instructions defined in the Makefile.
+AVR-GCC compiles and links the firmware source code.
+Evidence: build/firmware.elf and logs/memory-usage.log.
+```
 
 ### K9 Work Plan and Reproducibility:	
-The project was developed in several stages, starting with setting up the AVR toolchain and configuring the build environment. The hardware initialization, ADC sampling, timer and UART functionality were implemented before developing the AlarmController and hysteresis logic. The Reading class and operator overloading were then implemented and tested. After implementation, the firmware was compiled, linked and tested using host-side tests and the Wokwi simulator. The project includes its source files, build configuration, test files and simulator configuration to make the development process reproducible. Another user can follow the build instructions in this README to compile the firmware and repeat the tests. It is explain the design decisions, class responsibilities, bitmask operations, hysteresis behavior, resource usage and debugging process during the oral presentation.
+The project was developed in several stages:
+
+  Set up the AVR toolchain and build environment.
+  Implement hardware initialization, ADC, Timer1 and USART functionality.
+  Develop the AlarmController class and hysteresis logic.
+  Implement the Reading class and operator overloading.
+  Develop and run host-based tests.
+  Build the AVR firmware and inspect memory usage.
+  Test potentiometer and LED interaction in Wokwi.
+  Document the implementation, testing and debugging process.
+  The repository includes source files, build configurations, host tests, firmware files, simulator configuration and documentation.
 
 
 ## Build Commands
-Build firmware.cpp 
+Build AVR firmware 
 Compile firmware.cpp for the ATmega328P:
 ```powershell
-avr-g++ -mmcu=atmega328p -DF_CPU=16000000UL -Os -c src/firmware.cpp -o firmware.o
+mingw32-make
 ```
 
 Run Host_tests.cpp
@@ -166,53 +278,55 @@ avr-size build/firmware.elf | Out-File logs/memory-usage.log
 ```
 
 Run Wokwi simulator
+```
 Assuming the Wokwi VS Code extension is installed:
-```text
-Open the project in VS Code.
-Press Ctrl + Shift + P.
-Search for Wokwi: Start Simulator.
-Press Enter to start the simulation.
+  Open the project in VS Code.
+  Press Ctrl + Shift + P.
+  Search for Wokwi: Start Simulator.
+  Press Enter to start the simulation.
 ```
 
 ## Invariants
 ### Reading
-Stores a valid 10-bit ADC reading (0–1023).
-Equality compares the raw sensor values.
+  Stores a valid 10-bit ADC reading (0–1023).
+  Equality compares the raw sensor values.
+  Invalid readings are rejected by the controller without changing its state.
 
 ### AlarmController
-Reserved status bits remain zero.
-Active and alarm flags represent valid system states.
-Alarm transitions follow the defined hysteresis thresholds.
-Verification: Invariants are checked through the implementation and relevant tests in test/host_tests.cpp.
+  Reserved status bits remain zero.
+  Active and alarm flags represent valid system states.
+  The alarm is off when the controller is inactive.
+  Alarm transitions follow the defined hysteresis thresholds.
+  Verification: tests/host_tests.cpp.
 
 ## Procedural and Object-Oriented Programming
-The project combines procedural programming and OOP.
+The project combines procedural programming and object-oriented programming.
 
-Procedural: firmware.cpp coordinates ADC sampling, hardware interaction and the main execution flow.
-OOP: Reading encapsulates sensor readings, while AlarmController manages alarm state and hysteresis logic.
-Design choice: This combination keeps the main firmware simple while separating sensor data and alarm behaviour into reusable, testable classes.
+Procedural approach: firmware.cpp coordinates ADC sampling, hardware interaction and the main execution flow.
+
+Object-oriented approach: Reading encapsulates sensor readings, while AlarmController manages alarm state and hysteresis logic.
+
+This combination keeps the main firmware simple while separating sensor data and alarm behavior into reusable, testable components.
 
 ## Operator Overloading
-The Reading class implements operator overloading for comparing sensor readings.
+The Reading class implements:
 
-operator== checks whether two readings have the same raw value.
-operator!= checks whether two readings have different raw values.
+operator== to check whether two readings have the same raw value.
+operator!= to check whether two readings have different raw values.
 This makes comparisons easier to read and allows Reading objects to be compared directly.
 
-Implementation: src/Reading.hpp, src/Reading.cpp
-```text
-test/host_tests.cpp
-```
+Implementation: src/Reading.hpp and src/Reading.cpp.
+
+Tests: tests/host_tests.cpp.
 
 ## Memory Usage
-```Run
-avr-size -A build/firmware.elf
-```
 Memory Usage
 The project targets the ATmega328P (Arduino Uno).
 
+```Run
+avr-size -A build/firmware.elf
+```
 Memory usage was measured using avr-size.
-
 ```text
 Resource	Available	Used	Remaining
 Flash	    32,768 B	816 B	31,952 B
