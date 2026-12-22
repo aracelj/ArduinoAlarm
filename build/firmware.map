@@ -34,9 +34,9 @@ Linker script and memory map
 
 Address of section .data set to 0x800100
 LOAD D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5/crtatmega328p.o
-LOAD build/firmware.o
 LOAD build/AlarmController.o
 LOAD build/Reading.o
+LOAD build/firmware.o
 LOAD D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a
 LOAD D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a
 START GROUP
@@ -145,7 +145,7 @@ END GROUP
 .rela.plt
  *(.rela.plt)
 
-.text           0x00000000      0x2e2
+.text           0x00000000      0x300
  *(.vectors)
  .vectors       0x00000000       0x68 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5/crtatmega328p.o
                 0x00000000                __vector_default
@@ -230,7 +230,6 @@ END GROUP
                 0x00000092                __vector_16
                 0x00000092                __vector_18
                 0x00000092                __vector_20
- .text          0x00000096        0x0 build/firmware.o
  .text          0x00000096       0x60 build/AlarmController.o
                 0x00000096                AlarmController::AlarmController()
                 0x00000096                AlarmController::AlarmController()
@@ -246,6 +245,7 @@ END GROUP
                 0x000000fe                Reading::getValue() const
                 0x00000106                Reading::operator==(Reading const&) const
                 0x0000011e                Reading::operator!=(Reading const&) const
+ .text          0x00000136        0x0 build/firmware.o
  .text          0x00000136        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text          0x00000136        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text          0x00000136        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libatmega328p.a(init_sp.o)
@@ -256,53 +256,53 @@ END GROUP
  .text._Z9uart_textPKc
                 0x00000136       0x1a build/firmware.o
                 0x00000136                uart_text(char const*)
- .text.startup  0x00000150      0x166 build/firmware.o
+ .text.startup  0x00000150      0x184 build/firmware.o
                 0x00000150                main
  .text.libgcc.mul
-                0x000002b6        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x000002d4        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.div
-                0x000002b6       0x28 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
-                0x000002b6                __udivmodhi4
- .text.libgcc   0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x000002d4       0x28 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x000002d4                __udivmodhi4
+ .text.libgcc   0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.prologue
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.builtins
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.fmul
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.fixed
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.mul
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.div
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
- .text.libgcc   0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+ .text.libgcc   0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.prologue
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.builtins
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.fmul
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.fixed
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.mul
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.div
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
- .text.libgcc   0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+ .text.libgcc   0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.prologue
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.builtins
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.fmul
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.fixed
-                0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
-                0x000002de                        . = ALIGN (0x2)
+                0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x000002fc                        . = ALIGN (0x2)
  *(.fini9)
- .fini9         0x000002de        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
-                0x000002de                _exit
-                0x000002de                exit
+ .fini9         0x000002fc        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x000002fc                _exit
+                0x000002fc                exit
  *(.fini9)
  *(.fini8)
  *(.fini8)
@@ -321,24 +321,24 @@ END GROUP
  *(.fini1)
  *(.fini1)
  *(.fini0)
- .fini0         0x000002de        0x4 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+ .fini0         0x000002fc        0x4 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  *(.fini0)
  *(.hightext)
  *(.hightext*)
  *(.progmemx)
  *(.progmemx.*)
-                0x000002e2                        . = ALIGN (0x2)
+                0x00000300                        . = ALIGN (0x2)
  *(.jumptables)
  *(.jumptables*)
-                0x000002e2                        _etext = .
+                0x00000300                        _etext = .
 
-.data           0x00800100       0x24 load address 0x000002e2
+.data           0x00800100       0x30 load address 0x00000300
                 0x00800100                        PROVIDE (__data_start = .)
  *(.data)
  .data          0x00800100        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5/crtatmega328p.o
- .data          0x00800100        0x0 build/firmware.o
  .data          0x00800100        0x0 build/AlarmController.o
  .data          0x00800100        0x0 build/Reading.o
+ .data          0x00800100        0x0 build/firmware.o
  .data          0x00800100        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .data          0x00800100        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .data          0x00800100        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libatmega328p.a(init_sp.o)
@@ -349,36 +349,36 @@ END GROUP
  *(.rodata)
  *(.rodata*)
  .rodata.str1.1
-                0x00800100       0x23 build/firmware.o
+                0x00800100       0x2f build/firmware.o
  *(.gnu.linkonce.r*)
-                0x00800124                        . = ALIGN (0x2)
- *fill*         0x00800123        0x1 
-                0x00800124                        _edata = .
-                0x00800124                        PROVIDE (__data_end = .)
+                0x00800130                        . = ALIGN (0x2)
+ *fill*         0x0080012f        0x1 
+                0x00800130                        _edata = .
+                0x00800130                        PROVIDE (__data_end = .)
 
-.bss            0x00800124        0x0
+.bss            0x00800130        0x0
                 [!provide]                        PROVIDE (__bss_start = .)
  *(.bss)
- .bss           0x00800124        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5/crtatmega328p.o
- .bss           0x00800124        0x0 build/firmware.o
- .bss           0x00800124        0x0 build/AlarmController.o
- .bss           0x00800124        0x0 build/Reading.o
- .bss           0x00800124        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
- .bss           0x00800124        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
- .bss           0x00800124        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libatmega328p.a(init_sp.o)
- .bss           0x00800124        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libatmega328p.a(call_main.o)
- .bss           0x00800124        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+ .bss           0x00800130        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5/crtatmega328p.o
+ .bss           0x00800130        0x0 build/AlarmController.o
+ .bss           0x00800130        0x0 build/Reading.o
+ .bss           0x00800130        0x0 build/firmware.o
+ .bss           0x00800130        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+ .bss           0x00800130        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+ .bss           0x00800130        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libatmega328p.a(init_sp.o)
+ .bss           0x00800130        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libatmega328p.a(call_main.o)
+ .bss           0x00800130        0x0 D:/tools/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  *(.bss*)
  *(COMMON)
                 [!provide]                        PROVIDE (__bss_end = .)
-                0x000002e2                        __data_load_start = LOADADDR (.data)
-                0x00000306                        __data_load_end = (__data_load_start + SIZEOF (.data))
+                0x00000300                        __data_load_start = LOADADDR (.data)
+                0x00000330                        __data_load_end = (__data_load_start + SIZEOF (.data))
 
-.noinit         0x00800124        0x0
+.noinit         0x00800130        0x0
                 [!provide]                        PROVIDE (__noinit_start = .)
  *(.noinit .noinit.* .gnu.linkonce.n.*)
                 [!provide]                        PROVIDE (__noinit_end = .)
-                0x00800124                        _end = .
+                0x00800130                        _end = .
                 [!provide]                        PROVIDE (__heap_start = .)
                 0x00000000                        __flmap_init_label = DEFINED (__flmap_noinit_start)?__flmap_noinit_start:0x0
                 0x00000000                        __flmap = DEFINED (__flmap)?__flmap:0x0
@@ -419,11 +419,11 @@ END GROUP
 
 .comment        0x00000000       0x12
  *(.comment)
- .comment       0x00000000       0x12 build/firmware.o
-                                 0x13 (size before relaxing)
- .comment       0x00000012        0x0 build/AlarmController.o
+ .comment       0x00000000       0x12 build/AlarmController.o
                                  0x13 (size before relaxing)
  .comment       0x00000012        0x0 build/Reading.o
+                                 0x13 (size before relaxing)
+ .comment       0x00000012        0x0 build/firmware.o
                                  0x13 (size before relaxing)
 
 .note.gnu.avr.deviceinfo
